@@ -1,0 +1,14 @@
+# Ignore Terraform files
+.terraform/
+**/.terraform/
+
+# Ignore Terraform state files
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+*.tfvars.json
+
+# Ignore Mac system files
+.DS_Store
+EOF
