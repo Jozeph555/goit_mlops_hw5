@@ -1,13 +1,3 @@
-data "terraform_remote_state" "vpc" {
-  backend = "s3"
-  config = {
-    bucket  = "terraform-state-eks-vpc-843121826181"
-    key     = "vpc/terraform.tfstate"
-    region  = "eu-central-1"
-    profile = "terraform-admin"
-  }
-}
-
 module "eks" {
   source  = "terraform-aws-modules/eks/aws"
   version = "~> 20.0"
@@ -17,8 +7,8 @@ module "eks" {
 
   cluster_endpoint_public_access = true
 
-  vpc_id     = data.terraform_remote_state.vpc.outputs.vpc_id
-  subnet_ids = data.terraform_remote_state.vpc.outputs.private_subnets
+  vpc_id     = var.vpc_id
+  subnet_ids = var.subnet_ids
 
   eks_managed_node_groups = {
     cpu_nodes = {

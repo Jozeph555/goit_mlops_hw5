@@ -15,3 +15,13 @@ variable "cluster_version" {
   type        = string
   default     = "1.31"
 }
+
+variable "vpc_id" {
+  description = "VPC ID"
+  type        = string
+}
+
+variable "subnet_ids" {
+  description = "Private subnet IDs for EKS"
+  type        = list(string)
+}
